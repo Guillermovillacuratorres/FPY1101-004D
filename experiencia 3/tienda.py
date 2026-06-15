@@ -1,11 +1,44 @@
 lista_productos = []
 
+
+def valida_stock(posicion:int, cantidad_solicitada:int) -> bool:
+    #                   11                      <           11
+    if lista_productos[posicion]["cantidad_producto"] < cantidad_solicitada:
+        return False
+    else:
+        return True
+    
+
+def descontar_stock(posicion:int, cantidad_descontar:int):
+    lista_productos[posicion]["cantidad_producto"] -= cantidad_descontar
+    print("Stock descontado!")
+
+
+def crear_venta(posicion:int, cantida_vender:int):
+    if valida_stock(posicion,cantida_vender) == True:
+        descontar_stock(posicion,cantida_vender)
+        print("Venta realizada correctamente!")
+    else:
+        print("No hay stock disponible.")
+
+
+
+
+
+def actualizar_producto(posicion:int,nombreProducto:str,precioProducto:int,cantidadProducto:int,marcaProducto:str):
+    lista_productos[posicion]["nombre_producto"] = nombreProducto
+    lista_productos[posicion]["precio_producto"] = precioProducto
+    lista_productos[posicion]["cantidad_producto"] = cantidadProducto
+    lista_productos[posicion]["marca_producto"] = marcaProducto
+    print("Producto actualizado correctamente!!!")
+
+
 def mostrar_productos():
     if len(lista_productos) == 0:
         print("No hay productos registrados.")
     else:
         for i in lista_productos:
-            print(f"NOMBRE: {i["nombre_producto"]}  - PRECIO: ${i["precio_producto"]}")
+            print(f"NOMBRE: {i["nombre_producto"]}  - PRECIO: ${i["precio_producto"]}  - CANTIDAD: {i["cantidad_producto"]}")
 
 
 def eliminar_producto(posicion_producto:int):
@@ -82,8 +115,32 @@ def menu():
                 print("no se encontro el producto")
             else:
                 eliminar_producto(producto_encontado)
-                
 
+        elif opcion == 4:
+            id_producto = valida_enteros_positivos("Ingrese el id del producto a eliminar: ")
+            producto_buscar = buscar_producto(id_producto)
+            if producto_buscar != None:
+                nombre_producto = validar_strings("Ingresa el nombre del producto: ")
+                precio_producto = valida_enteros_positivos("Ingresa el precio del producto: ")
+                cantidad_producto = valida_enteros_positivos("Ingresa la cantidad del producto: ")
+                marca_producto = validar_strings("Ingresa la marca del producto: ")
+                actualizar_producto(producto_buscar,nombre_producto,precio_producto,cantidad_producto,marca_producto)
+            else:
+                print("Producto no encontrado!!")
+        
+        elif opcion == 5:
+            id_producto = valida_enteros_positivos("Ingrese el id del producto a vender: ")
+            producto_buscar = buscar_producto(id_producto)
+            if producto_buscar != None:
+                cantidad_producto_vender = valida_enteros_positivos("Ingrese la cantidad de productos a vender: ")
+                crear_venta(producto_buscar,cantidad_producto_vender)
+            else:
+                print("Producto no encontrado. ")
+
+                
+        elif opcion == 6:
+            print("Saliendo de la app.")
+            break
 
 
 menu()
